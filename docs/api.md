@@ -83,7 +83,7 @@ with open("output.png", "wb") as f:
 ```python
 def to_file(
     code: str,
-    output: str,
+    output: str | os.PathLike[str],
     *,
     # ... same keyword arguments as generate()
 ) -> None
@@ -95,11 +95,11 @@ Accepts the same parameters as [`generate()`](#generate), plus:
 
 | Parameter | Type | Description |
 |---|---|---|
-| `output` | `str` | Output file path. Format is determined by extension (`.png`, `.jpg`, etc.) |
+| `output` | `str` or `os.PathLike` | Output file path. Format is determined by extension (`.png`, `.jpg`, etc.) |
 
 **Returns:** `None`
 
-**Raises:** `ValueError` — If parameters are invalid or the file cannot be written.
+**Raises:** `ValueError` — If parameters are invalid, no font in `font` loads (the message names the fonts), or the file cannot be written.
 
 **Example:**
 

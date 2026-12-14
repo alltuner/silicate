@@ -4,9 +4,11 @@ use pyo3::exceptions::PyValueError;
 use pyo3::prelude::*;
 use pyo3::types::PyBytes;
 use silicon::assets::HighlightingAssets;
+use silicon::font::{FontStyle, ImageFont};
 use silicon::formatter::ImageFormatterBuilder;
 use silicon::utils::{Background, ShadowAdder, ToRgba};
-use std::path::Path;
+use std::collections::HashMap;
+use std::path::PathBuf;
 use std::sync::LazyLock;
 use syntect::easy::HighlightLines;
 use syntect::util::LinesWithEndings;
@@ -16,6 +18,27 @@ static ASSETS: LazyLock<HighlightingAssets> = LazyLock::new(HighlightingAssets::
 fn parse_color(hex: &str) -> PyResult<image::Rgba<u8>> {
     hex.to_rgba()
         .map_err(|e| PyValueError::new_err(format!("Invalid color '{}': {}", hex, e)))
+}
+
+/// Keep the fonts that load with a regular face. Silicon skips fonts that fail
+/// to load and panics when none is left, so fail here with the names instead.
+fn usable_fonts(font_spec: Vec<(String, f32)>) -> PyResult<Vec<(String, f32)>> {
+    let mut usable = Vec::new();
+    let mut failed = Vec::new();
+    for (name, size) in font_spec {
+        match ImageFont::new(&name, size) {
+            Ok(f) if f.fonts.contains_key(&FontStyle::REGULAR) => usable.push((name, size)),
+            _ => failed.push(name),
+        }
+    }
+    if usable.is_empty() {
+        return Err(PyValueError::new_err(if failed.is_empty() {
+            "No font given. Pass at least one (name, size) in `font`.".to_string()
+        } else {
+            format!("Could not load any font: {}", failed.join(", "))
+        }));
+    }
+    Ok(usable)
 }
 
 fn render(
@@ -79,7 +102,7 @@ fn render(
         .offset_x(shadow_offset_x)
         .offset_y(shadow_offset_y);
 
-    let font_spec = font.unwrap_or_else(|| vec![("Hack".to_string(), 26.0)]);
+    let font_spec = usable_fonts(font.unwrap_or_else(|| vec![("Hack".to_string(), 26.0)]))?;
     let font_refs: Vec<(&str, f32)> = font_spec.iter().map(|(n, s)| (n.as_str(), *s)).collect();
 
     let mut formatter = ImageFormatterBuilder::new()
@@ -219,7 +242,7 @@ fn generate<'py>(
 ))]
 fn to_file(
     code: &str,
-    output: &str,
+    output: PathBuf,
     language: &str,
     theme: &str,
     font: Option<Vec<(String, f32)>>,
@@ -264,8 +287,14 @@ fn to_file(
     )?;
 
     image
-        .save(Path::new(output))
-        .map_err(|e| PyValueError::new_err(format!("Failed to save image to '{}': {}", output, e)))?;
+        .save(&output)
+        .map_err(|e| {
+            PyValueError::new_err(format!(
+                "Failed to save image to '{}': {}",
+                output.display(),
+                e
+            ))
+        })?;
 
     Ok(())
 }
@@ -283,12 +312,20 @@ fn list_themes() -> Vec<String> {
 #[pyfunction]
 fn list_languages() -> Vec<(String, Vec<String>)> {
     let ha = &*ASSETS;
-    let mut langs: Vec<(String, Vec<String>)> = ha
-        .syntax_set
-        .syntaxes()
-        .iter()
-        .map(|s| (s.name.clone(), s.file_extensions.clone()))
-        .collect();
+    // Several syntaxes can share a name; merge them into one entry per name.
+    let mut langs: Vec<(String, Vec<String>)> = Vec::new();
+    let mut index: HashMap<&str, usize> = HashMap::new();
+    for s in ha.syntax_set.syntaxes() {
+        let i = *index.entry(s.name.as_str()).or_insert_with(|| {
+            langs.push((s.name.clone(), Vec::new()));
+            langs.len() - 1
+        });
+        for ext in &s.file_extensions {
+            if !langs[i].1.contains(ext) {
+                langs[i].1.push(ext.clone());
+            }
+        }
+    }
     langs.sort_by(|a, b| a.0.to_lowercase().cmp(&b.0.to_lowercase()));
     langs
 }
