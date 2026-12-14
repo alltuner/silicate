@@ -6,3 +6,6 @@ site:
 
 serve:
     uvx --with mkdocs-material mkdocs serve
+
+test:
+    uv run pytest

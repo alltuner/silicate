@@ -61,6 +61,7 @@ dev = [
     "mkdocs>=1.6.1",
     "mkdocs-material>=9.7.3",
     "prek>=0.3.3",
+    "pytest>=8.4.2",
     "ruff>=0.15.2",
 ]
 
@@ -68,3 +69,6 @@ dev = [
 features = ["pyo3/extension-module"]
 python-source = "python"
 module-name = "silicate._silicate"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
