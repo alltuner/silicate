@@ -13,7 +13,7 @@ Pass a theme name to `theme`. The default is `"Dracula"`.
 png = silicate.generate(code, theme="Nord")
 ```
 
-`list_themes()` returns the 24 theme names as a sorted list.
+`list_themes()` returns the theme names as a sorted list.
 
 ```python
 for theme in silicate.list_themes():
@@ -31,7 +31,7 @@ png = silicate.generate(code, language="rust")
 png = silicate.generate(code, language="rs")
 ```
 
-`list_languages()` returns one `(name, [extensions])` tuple for each of the 195 languages, sorted by name.
+`list_languages()` returns one `(name, [extensions])` tuple for each language, sorted by name.
 
 ```python
 for name, extensions in silicate.list_languages():

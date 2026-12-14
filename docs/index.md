@@ -1,6 +1,6 @@
 ---
 tagline: Turn source code into an image from Python.
-lede: Python bindings for Silicon's Rust renderer. Pass a string of code, get PNG bytes or a file back. It runs inside your Python process, with 24 themes and 195 languages.
+lede: Python bindings for Silicon's Rust renderer. Pass a string of code, get PNG bytes or a file back. It runs inside your Python process, with all of Silicon's themes and languages.
 install:
   - label: uv
     command: uv add silicate
@@ -36,7 +36,7 @@ facts:
 features:
   - title: It runs in your process
     body: Silicon's Rust library is called through PyO3. There is no command to shell out to and no temporary file.
-  - title: 24 themes, 195 languages
+  - title: Silicon's themes and languages
     body: Pick a theme by name and a language by name or file extension. `list_themes()` and `list_languages()` show the choices.
   - title: Bytes or a file
     body: "`generate()` returns PNG bytes for a web response or a test. `to_file()` writes a PNG or JPEG file, chosen by its extension."

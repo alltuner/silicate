@@ -64,7 +64,7 @@ silicate.to_file(
 def list_themes() -> list[str]
 ```
 
-Returns the names of the 24 themes, sorted. Pass one to `theme`. The names are case-sensitive.
+Returns the names of the themes, sorted. Pass one to `theme`. The names are case-sensitive.
 
 ```python
 >>> silicate.list_themes()[:3]
