@@ -1,0 +1,57 @@
+---
+title: Getting started
+description: Install silicate and render your first image from a string of code.
+sidebar:
+  order: 1
+---
+
+## Install
+
+<Install installers={[
+  { label: "uv", command: "uv add silicate" },
+  { label: "From source", command: "git clone --recurse-submodules https://github.com/alltuner/silicate.git && cd silicate && uv sync" },
+]} />
+
+You need Python 3.9 or newer. To use silicate in one script without adding it to a project, run `uv run --with silicate python script.py`.
+
+:::note[Prebuilt wheels]
+Wheels exist for macOS (arm64 and x86_64), Linux (x86_64 and aarch64) and Windows (x86_64). The macOS and Windows wheels cover Python 3.11 and later. The Linux wheels cover Python 3.9 and later. On any other combination, the installer builds silicate from source, which needs a Rust toolchain. See [Build from source](/docs/guides/build-from-source/).
+:::
+
+## Render your first image
+
+`to_file()` renders a string of code and writes it to a file. The file extension sets the format.
+
+```python
+import silicate
+
+silicate.to_file(
+    "print('Hello, World!')",
+    "hello.png",
+    language="python",
+    theme="Dracula",
+)
+```
+
+Open `hello.png`. It looks like this:
+
+![The line print('Hello, World!') in Python, on a dark Dracula theme window with a line number.](/assets/hello.png)
+
+`language` and `theme` are the defaults, so `silicate.to_file("print('Hello, World!')", "hello.png")` gives the same image.
+
+## Get the bytes instead
+
+`generate()` takes the same options and returns the PNG as `bytes`. Use it when you send the image over HTTP or keep it in memory.
+
+```python
+import silicate
+
+png = silicate.generate("print('Hello, World!')")
+assert png[:4] == b"\x89PNG"
+```
+
+## Next steps
+
+- [Save an image](/docs/guides/save-an-image/): bytes, files, formats and errors.
+- [Themes and languages](/docs/guides/themes-and-languages/): choose a look, with a gallery.
+- [Python API](/docs/reference/python-api/): every function and option.
