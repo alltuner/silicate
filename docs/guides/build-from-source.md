@@ -53,4 +53,4 @@ Check that the module loads.
 uv run python -c "import silicate; print(len(silicate.list_themes()))"
 ```
 
-The command prints `24`.
+The command prints the number of themes.
