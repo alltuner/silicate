@@ -20,9 +20,19 @@ usage:
     )
   caption: Render a script to a PNG, with lines 4 to 8 highlighted.
 demo:
-  image: /assets/demo.png
-  alt: A Python script in a window titled app.py, with line numbers and lines 4 to 8 highlighted, on a grey background.
-  caption: The app.png that the example writes, in the default Dracula theme.
+  - label: Default theme
+    image: /assets/demo.png
+    alt: A Python script in a window titled app.py, with line numbers and lines 4 to 8 highlighted, on a grey background.
+    caption: The `app.png` that the example writes, in the default Dracula theme.
+  - label: Light theme
+    image: /assets/theme-github.png
+    alt: A Python dataclass and a greet function in the light GitHub theme.
+    caption: The same kind of render with `theme="GitHub"`.
+facts:
+  - MIT license
+  - 24 themes
+  - 195 languages
+  - Python 3.9 or newer
 features:
   - title: It runs in your process
     body: Silicon's Rust library is called through PyO3. There is no command to shell out to and no temporary file.
@@ -34,6 +44,26 @@ features:
     body: Fonts, window title, line numbers, highlighted lines, background, shadow and padding. Type stubs ship with the package.
   - title: Wheels for the common platforms
     body: Prebuilt wheels for macOS, Linux and Windows. Anywhere else, the source distribution builds with a Rust toolchain.
+steps:
+  - title: Install it
+    body: Add silicate to your project with uv. Prebuilt wheels cover macOS, Linux and Windows.
+    code: |
+      uv add silicate
+    lang: sh
+  - title: Render a line of code
+    body: "`to_file()` writes a PNG or JPEG. The file extension sets the format."
+    code: |
+      import silicate
+
+      silicate.to_file("print('Hello, World!')", "hello.png")
+    lang: python
+  - title: Get the bytes instead
+    body: "`generate()` takes the same options and returns PNG bytes, for a web response or a test."
+    code: |
+      import silicate
+
+      png = silicate.generate("print('Hello, World!')", theme="Nord")
+    lang: python
 faq:
   - q: Does it call the silicon command?
     a: No. Silicate links Silicon's Rust library into a Python extension module. Silicon is the work of Aloxaf, and Silicate vendors it as a git submodule.
