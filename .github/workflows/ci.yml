@@ -53,6 +53,9 @@ jobs:
           print(f'OK: {len(themes)} themes, {len(langs)} languages, {len(png)} byte PNG')
           "
 
+      - name: Run tests
+        run: uv run pytest
+
   lint:
     runs-on: ubuntu-latest
     steps:
