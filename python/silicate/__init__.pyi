@@ -1,3 +1,5 @@
+import os
+
 def generate(
     code: str,
     *,
@@ -48,7 +50,7 @@ def generate(
 
 def to_file(
     code: str,
-    output: str,
+    output: str | os.PathLike[str],
     *,
     language: str = "python",
     theme: str = "Dracula",
@@ -76,7 +78,7 @@ def to_file(
 
     Args:
         code: The source code to render.
-        output: Output file path.
+        output: Output file path, as a str or any os.PathLike.
         language: Language for syntax highlighting.
         theme: Color theme name. Use list_themes() to see available themes.
         font: List of (font_name, size) tuples. Defaults to [("Hack", 26.0)].
