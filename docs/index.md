@@ -29,6 +29,4 @@ faq:
     a: "`generate()` always returns PNG bytes. `to_file()` writes PNG or JPEG, chosen by the file extension. Other extensions, such as `.webp`, raise a `ValueError`."
   - q: What happens with a font that is not installed?
     a: Silicon skips it, prints a message on stderr and uses the next font in your list. If no font in the list loads, the call fails with a `PanicException`. Put `Hack`, which is bundled, at the end of the list.
-  - q: Does `to_file()` accept a `Path`?
-    a: No. The `output` argument must be a `str`, so write `str(path)`.
 ---
