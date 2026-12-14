@@ -53,6 +53,9 @@ jobs:
           print(f'OK: {len(themes)} themes, {len(langs)} languages, {len(png)} byte PNG')
           "
 
+      - name: Run tests
+        run: uv run pytest
+
   lint:
     runs-on: ubuntu-latest
     steps:
@@ -63,10 +66,10 @@ jobs:
         uses: astral-sh/setup-uv@v10.4.2
 
       - name: Ruff check
-        run: uvx ruff check python/
+        run: uvx ruff check python/ tests/
 
       - name: Ruff format check
-        run: uvx ruff format --check python/
+        run: uvx ruff format --check python/ tests/
 
   docs:
     runs-on: ubuntu-latest
