@@ -7,10 +7,22 @@ install:
   - label: From source
     command: git clone --recurse-submodules https://github.com/alltuner/silicate.git && cd silicate && uv sync
 install_note: Or run a script once with `uv run --with silicate python script.py`.
+usage:
+  lang: python
+  code: |
+    import silicate
+
+    silicate.to_file(
+        open("app.py").read(),
+        "app.png",
+        window_title="app.py",
+        highlight_lines=[4, 5, 6, 7, 8],
+    )
+  caption: Render a script to a PNG, with lines 4 to 8 highlighted.
 demo:
-  image: /assets/hero-example.png
-  alt: Python code on a dark background, in a window titled app.py, with line numbers and lines 4 to 8 highlighted.
-  caption: "A script rendered with the Dracula theme, a window title and lines 4 to 8 highlighted."
+  image: /assets/demo.png
+  alt: A Python script in a window titled app.py, with line numbers and lines 4 to 8 highlighted, on a grey background.
+  caption: The app.png that the example writes, in the default Dracula theme.
 features:
   - title: It runs in your process
     body: Silicon's Rust library is called through PyO3. There is no command to shell out to and no temporary file.
