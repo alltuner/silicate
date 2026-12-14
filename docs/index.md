@@ -1,83 +1,44 @@
-# Silicate
-
-**Python bindings for [Silicon](https://github.com/Aloxaf/silicon)'s renderer — create beautiful images of your source code, powered by Rust.**
-
-<p align="center">
-  <img src="assets/hero-example.png" alt="Silicate example - Python code rendered with Dracula theme" width="700">
-</p>
-
-Unlike wrapper approaches that shell out to a CLI, Silicate uses [PyO3](https://pyo3.rs) to call Silicon's Rust library directly, giving you native performance with a clean Python API.
-
-## Features
-
-- **Native Rust performance** — no subprocess overhead, no CLI dependency
-- **Rich customization** — themes, fonts, shadows, line highlighting, window controls
-- **24 built-in themes** — Dracula, Nord, Monokai, Solarized, and more
-- **180+ languages** — powered by syntect's syntax highlighting engine
-- **Type-safe API** — full type stubs for IDE autocompletion
-- **Returns bytes or saves to file** — integrate into any workflow
-
-## Quick start
-
-```python
-import silicate
-
-# Generate PNG bytes
-png = silicate.generate(
-    "print('Hello, World!')",
-    language="python",
-    theme="Dracula",
-)
-
-# Save directly to a file
-silicate.to_file(
-    "fn main() { println!(\"Hello!\"); }",
-    "output.png",
-    language="rs",
-    theme="Nord",
-    window_title="main.rs",
-)
-```
-
-## Theme gallery
-
-Silicate ships with 24+ built-in themes. Here are a few examples across different languages:
-
-<div class="grid" markdown>
-
-### Dracula — Python
-![Dracula theme example](assets/hero-example.png)
-
-### Nord — Rust
-![Nord theme example](assets/example-nord.png)
-
-### Monokai Extended — TypeScript
-![Monokai theme example](assets/example-monokai.png)
-
-### GitHub — SQL
-![GitHub theme example](assets/example-github.png)
-
-### Solarized Dark — Go
-![Solarized theme example](assets/example-solarized.png)
-
-### Silicate itself — Python
-![Usage example](assets/example-usage.png)
-
-</div>
-
-## How it works
-
-```mermaid
-graph LR
-    A[Python code string] --> B[Silicate]
-    B --> C[Silicon Rust library]
-    C --> D[syntect highlighting]
-    D --> E[Image rendering]
-    E --> F[PNG bytes / file]
-```
-
-Silicate embeds the Silicon Rust library via [PyO3](https://pyo3.rs), compiled with [maturin](https://github.com/PyO3/maturin). The syntax highlighting engine, font rendering, and image composition all run in native Rust — Python only handles the API surface.
-
 ---
+tagline: Turn source code into an image from Python.
+lede: Python bindings for Silicon's Rust renderer. Pass a string of code, get PNG bytes or a file back. It runs inside your Python process, with 24 themes and 195 languages.
+install:
+  - label: uv
+    command: uv add silicate
+  - label: From source
+    command: git clone --recurse-submodules https://github.com/alltuner/silicate.git && cd silicate && uv sync
+install_note: Or run a script once with `uv run --with silicate python script.py`.
+usage:
+  lang: python
+  code: |
+    import silicate
 
-Built by [All Tuner Labs](https://alltuner.com)
+    silicate.to_file(
+        open("app.py").read(),
+        "app.png",
+        window_title="app.py",
+        highlight_lines=[4, 5, 6, 7, 8],
+    )
+  caption: Render a script to a PNG, with lines 4 to 8 highlighted.
+demo:
+  image: /assets/demo.png
+  alt: A Python script in a window titled app.py, with line numbers and lines 4 to 8 highlighted, on a grey background.
+  caption: The app.png that the example writes, in the default Dracula theme.
+features:
+  - title: It runs in your process
+    body: Silicon's Rust library is called through PyO3. There is no command to shell out to and no temporary file.
+  - title: 24 themes, 195 languages
+    body: Pick a theme by name and a language by name or file extension. `list_themes()` and `list_languages()` show the choices.
+  - title: Bytes or a file
+    body: "`generate()` returns PNG bytes for a web response or a test. `to_file()` writes a PNG or JPEG file, chosen by its extension."
+  - title: 19 keyword options
+    body: Fonts, window title, line numbers, highlighted lines, background, shadow and padding. Type stubs ship with the package.
+  - title: Wheels for the common platforms
+    body: Prebuilt wheels for macOS, Linux and Windows. Anywhere else, the source distribution builds with a Rust toolchain.
+faq:
+  - q: Does it call the silicon command?
+    a: No. Silicate links Silicon's Rust library into a Python extension module. Silicon is the work of Aloxaf, and Silicate vendors it as a git submodule.
+  - q: Which image formats can it write?
+    a: "`generate()` always returns PNG bytes. `to_file()` writes PNG or JPEG, chosen by the file extension. Other extensions, such as `.webp`, raise a `ValueError`."
+  - q: What happens with a font that is not installed?
+    a: Silicate skips it and uses the next font in your list. If no font in the list loads, the call raises a `ValueError` that names the fonts. `Hack` is bundled, so it always loads.
+---

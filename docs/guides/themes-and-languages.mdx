@@ -1,0 +1,58 @@
+---
+title: Themes and languages
+description: Choose a color theme and a highlighting language, and see what the built-in themes look like.
+sidebar:
+  order: 2
+---
+
+## Choose a theme
+
+Pass a theme name to `theme`. The default is `"Dracula"`.
+
+```python
+png = silicate.generate(code, theme="Nord")
+```
+
+`list_themes()` returns the 24 theme names as a sorted list.
+
+```python
+for theme in silicate.list_themes():
+    print(theme)
+```
+
+The names are `1337`, `Coldark-Cold`, `Coldark-Dark`, `DarkNeon`, `Dracula`, `GitHub`, `Monokai Extended`, `Monokai Extended Bright`, `Monokai Extended Light`, `Monokai Extended Origin`, `Nord`, `OneHalfDark`, `OneHalfLight`, `Solarized (dark)`, `Solarized (light)`, `Sublime Snazzy`, `TwoDark`, `Visual Studio Dark+`, `ansi`, `base16`, `base16-256`, `gruvbox-dark`, `gruvbox-light` and `zenburn`. Write a name exactly as listed: `"dracula"` raises a `ValueError`.
+
+## Choose a language
+
+Pass a language name or a file extension to `language`. The default is `"python"`. The match ignores case.
+
+```python
+png = silicate.generate(code, language="rust")
+png = silicate.generate(code, language="rs")
+```
+
+`list_languages()` returns one `(name, [extensions])` tuple for each of the 195 languages, sorted by name.
+
+```python
+for name, extensions in silicate.list_languages():
+    print(name, extensions)
+```
+
+An unknown language raises a `ValueError`.
+
+## Gallery
+
+Six themes render the same code with the default options and a window title of `app.py`.
+
+```python
+silicate.to_file(code, "app.png", theme="Nord", window_title="app.py")
+```
+
+<Gallery items={[
+  { src: "/assets/theme-dracula.png", alt: "A Python dataclass and a greet function in the Dracula theme.", caption: "Dracula" },
+  { src: "/assets/theme-nord.png", alt: "A Python dataclass and a greet function in the Nord theme.", caption: "Nord" },
+  { src: "/assets/theme-monokai-extended.png", alt: "A Python dataclass and a greet function in the Monokai Extended theme.", caption: "Monokai Extended" },
+  { src: "/assets/theme-solarized-dark.png", alt: "A Python dataclass and a greet function in the Solarized (dark) theme.", caption: "Solarized (dark)" },
+  { src: "/assets/theme-github.png", alt: "A Python dataclass and a greet function in the light GitHub theme.", caption: "GitHub" },
+  { src: "/assets/theme-solarized-light.png", alt: "A Python dataclass and a greet function in the Solarized (light) theme.", caption: "Solarized (light)" },
+]} />

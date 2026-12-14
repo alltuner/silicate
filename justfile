@@ -1,11 +1,13 @@
-# ABOUTME: Task runner for the documentation site. `just site` builds it into site/;
-# ABOUTME: `just serve` serves it locally with live reload.
+# ABOUTME: Task runner for the documentation site and tests. `just site` builds the site into site/,
+# ABOUTME: `just serve` serves it with live reload (both run the All Tuner docs kit), `just test` runs pytest.
+
+kit := "https://brand.alltuner.com/docs-kit/alltuner-docs-0.2.0.tgz"
 
 site:
-    uvx --with mkdocs-material mkdocs build
+    bunx --package {{kit}} alltuner-docs build docs
 
 serve:
-    uvx --with mkdocs-material mkdocs serve
+    bunx --package {{kit}} alltuner-docs dev docs
 
 test:
     uv run pytest
