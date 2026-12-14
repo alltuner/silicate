@@ -1,5 +1,8 @@
 <p align="center">
-  <img src="https://brand.alltuner.com/logos/silicate/horizontal.png" alt="Silicate" width="500">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://brand.alltuner.com/logos/silicate/carved/horizontal-on-dark.svg">
+    <img src="https://brand.alltuner.com/logos/silicate/carved/horizontal.svg" alt="silicate">
+  </picture>
 </p>
 
 <p align="center">
