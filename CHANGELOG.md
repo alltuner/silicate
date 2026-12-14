@@ -1,5 +1,32 @@
 # Changelog
 
+## [0.1.11](https://github.com/alltuner/silicate/compare/v0.1.10...v0.1.11) (2026-12-14)
+
+
+### Bug Fixes
+
+* **deps:** update rust crate pyo3 to 0.30 ([#43](https://github.com/alltuner/silicate/issues/43)) ([70853f3](https://github.com/alltuner/silicate/commit/70853f3327f4949a2b09ad05a86847603e1eb8de))
+
+
+### Miscellaneous Chores
+
+* add the MIT LICENSE file ([#49](https://github.com/alltuner/silicate/issues/49)) ([9be0bff](https://github.com/alltuner/silicate/commit/9be0bffa3bab942b21a15eb8471d231be1cfc6ad))
+* **deps:** update astral-sh/setup-uv action to v10.4.2 ([#41](https://github.com/alltuner/silicate/issues/41)) ([57eae0e](https://github.com/alltuner/silicate/commit/57eae0e4859907a1356f182843c488fb6b172fc7))
+* **deps:** update python docker tag to v3.15 ([#42](https://github.com/alltuner/silicate/issues/42)) ([fd10e42](https://github.com/alltuner/silicate/commit/fd10e42cf0a74a06607037e4c0d9d41d31f35822))
+
+
+### Documentation Updates
+
+* link the sponsor page by its trailing-slash URL ([#44](https://github.com/alltuner/silicate/issues/44)) ([0fe34d9](https://github.com/alltuner/silicate/commit/0fe34d991a2ba4882d5e66759ef85601c1f88a85))
+* use the carved tool logo from brand.alltuner.com ([#47](https://github.com/alltuner/silicate/issues/47)) ([10ef8b0](https://github.com/alltuner/silicate/commit/10ef8b0ddf2af5af259989684a89613f8660c416))
+
+
+### CI/CD Changes
+
+* build on macos-latest, since GitHub retired the macos-14 runner ([#48](https://github.com/alltuner/silicate/issues/48)) ([883701c](https://github.com/alltuner/silicate/commit/883701c9461ee848e875ad247e6fcca8002a2039))
+* build the docs with just site and deploy with Wrangler ([#46](https://github.com/alltuner/silicate/issues/46)) ([e697357](https://github.com/alltuner/silicate/commit/e6973576e278ce23dabc021b8f6942ef398a3117))
+* declare GITHUB_TOKEN permissions per job ([#50](https://github.com/alltuner/silicate/issues/50)) ([31d9047](https://github.com/alltuner/silicate/commit/31d90475c247df8e0f7bf56c63c28bf44c51cb26))
+
 ## [0.1.10](https://github.com/alltuner/silicate/compare/v0.1.9...v0.1.10) (2026-10-07)
 
 
