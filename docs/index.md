@@ -30,9 +30,9 @@ demo:
     caption: The same kind of render with `theme="GitHub"`.
 facts:
   - MIT license
-  - 24 themes
-  - 195 languages
   - Python 3.9 or newer
+  - Prebuilt wheels for common platforms
+  - Themes and languages from Silicon
 features:
   - title: It runs in your process
     body: Silicon's Rust library is called through PyO3. There is no command to shell out to and no temporary file.
