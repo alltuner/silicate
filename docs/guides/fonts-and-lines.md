@@ -22,8 +22,8 @@ png = silicate.generate(
 )
 ```
 
-:::caution[End every font list with Hack]
-Silicate skips a font it cannot find and prints a message on stderr. If no font in the list loads, the call fails with a `pyo3_runtime.PanicException`, which `except Exception` does not catch. `Hack` always loads.
+:::caution[A font list needs one font that loads]
+Silicate skips a font it cannot load. If no font in the list loads, the call raises a `ValueError` that names the fonts, such as `Could not load any font: Fira Code`. An empty list raises a `ValueError` too. `Hack` always loads, so end the list with it when the other fonts may be missing.
 :::
 
 ## Highlight lines

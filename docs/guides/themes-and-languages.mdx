@@ -31,11 +31,11 @@ png = silicate.generate(code, language="rust")
 png = silicate.generate(code, language="rs")
 ```
 
-`list_languages()` returns `(name, [extensions])` tuples. Some names appear more than once in the list. To get each name once, use a set.
+`list_languages()` returns one `(name, [extensions])` tuple for each of the 195 languages, sorted by name.
 
 ```python
-names = sorted({name for name, _ in silicate.list_languages()})
-print(len(names))  # 195
+for name, extensions in silicate.list_languages():
+    print(name, extensions)
 ```
 
 An unknown language raises a `ValueError`.

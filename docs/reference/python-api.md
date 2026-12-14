@@ -46,7 +46,7 @@ def to_file(
 
 Renders `code` and writes the image to `output`. It takes the same options as `generate`.
 
-`output` must be a `str`. The file extension sets the format: `.png`, `.jpg` or `.jpeg`. An unsupported extension, or a path that cannot be written, raises a `ValueError`.
+`output` is a `str` or any `os.PathLike`, such as a `pathlib.Path`. The file extension sets the format: `.png`, `.jpg` or `.jpeg`. An unsupported extension, or a path that cannot be written, raises a `ValueError`.
 
 ```python
 silicate.to_file(
@@ -77,7 +77,7 @@ Returns the names of the 24 themes, sorted. Pass one to `theme`. The names are c
 def list_languages() -> list[tuple[str, list[str]]]
 ```
 
-Returns `(name, [extensions])` tuples, sorted by name without regard to case. Pass a name or any extension to `language`. A name can appear more than once in the list.
+Returns `(name, [extensions])` tuples, sorted by name without regard to case. Each language appears once. Pass a name or any extension to `language`.
 
 ```python
 >>> silicate.list_languages()[0]
@@ -90,7 +90,7 @@ Returns `(name, [extensions])` tuples, sorted by name without regard to case. Pa
 
 - `language`: type `str`, default `"python"`. Highlighting language, by name or file extension. The match ignores case.
 - `theme`: type `str`, default `"Dracula"`. Color theme, from `list_themes()`.
-- `font`: type `list[tuple[str, float]] | None`, default `None`. Fonts as `(name, size)` tuples, tried in order for each character. `None` means `[("Hack", 26.0)]`.
+- `font`: type `list[tuple[str, float]] | None`, default `None`. Fonts as `(name, size)` tuples, tried in order for each character. A font that does not load is skipped. `None` means `[("Hack", 26.0)]`.
 - `show_line_numbers`: type `bool`, default `True`. Show line numbers.
 - `show_window_controls`: type `bool`, default `True`. Show the three round window buttons.
 - `window_title`: type `str | None`, default `None`. Text in the title bar.
@@ -114,7 +114,6 @@ The guides explain the options in use: [Window, background and shadow](/docs/gui
 
 ## Exceptions
 
-- `ValueError`: The language or theme is unknown, a color is not a valid hex string, or `to_file` cannot save the image.
+- `ValueError`: The language or theme is unknown, a color is not a valid hex string, no font in `font` loads (the message names the fonts), or `to_file` cannot save the image.
 - `OverflowError`: A number is outside the range of its type. Negative padding is an example. `tab_width` is limited to 0 to 255.
-- `TypeError`: An argument has the wrong type, such as a `Path` for `output`.
-- `pyo3_runtime.PanicException`: No font in `font` loads. It derives from `BaseException`.
+- `TypeError`: An argument has the wrong type, such as an `int` for `output`.
