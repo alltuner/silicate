@@ -1,5 +1,40 @@
 # Changelog
 
+## [0.1.12](https://github.com/alltuner/silicate/compare/v0.1.11...v0.1.12) (2026-12-19)
+
+
+### Bug Fixes
+
+* font errors, duplicate languages and Path output ([#55](https://github.com/alltuner/silicate/issues/55)) ([c37c026](https://github.com/alltuner/silicate/commit/c37c026b47400f9c0e01d1de8630e3bfdc2e29d6))
+
+
+### Miscellaneous Chores
+
+* **deps:** update actions/create-github-app-token action to v3.5.0 ([#72](https://github.com/alltuner/silicate/issues/72)) ([cba468e](https://github.com/alltuner/silicate/commit/cba468e6c6332bf22beaddff2ecf076d9ccee6f5))
+
+
+### Documentation Updates
+
+* keep the README logo readable on white pages in dark mode ([#71](https://github.com/alltuner/silicate/issues/71)) ([91c5543](https://github.com/alltuner/silicate/commit/91c5543bacf64e47f0725d819e501b95fbc7db52))
+* rebuild the site on the All Tuner docs kit ([#51](https://github.com/alltuner/silicate/issues/51)) ([2a3aa9e](https://github.com/alltuner/silicate/commit/2a3aa9ebab9c5fe39d9e5336ceed26ce5900caca))
+* use docs kit 0.2.1 ([#59](https://github.com/alltuner/silicate/issues/59)) ([cc6610f](https://github.com/alltuner/silicate/commit/cc6610f259fb33147472b9fa20378c8a42a7c2b6))
+* use docs kit 0.3.0 ([#61](https://github.com/alltuner/silicate/issues/61)) ([6b1d97b](https://github.com/alltuner/silicate/commit/6b1d97b5edf72c6a45fee004d1e84a43404cc6ce))
+* use docs kit 0.5.0 ([#62](https://github.com/alltuner/silicate/issues/62)) ([a883fbc](https://github.com/alltuner/silicate/commit/a883fbc4d81a04b35f682e34ce4840420ea0a40f))
+* use docs kit 0.5.2 and build from a full clone ([#63](https://github.com/alltuner/silicate/issues/63)) ([f6c1f42](https://github.com/alltuner/silicate/commit/f6c1f42378dd6f4e7d4bba59cf89bfeba506617a))
+* use docs kit 0.5.3 ([#65](https://github.com/alltuner/silicate/issues/65)) ([e05745c](https://github.com/alltuner/silicate/commit/e05745c0a588cfa406f5eb2e8ea9b36a2d84fa60))
+* use docs kit 0.5.4 ([#66](https://github.com/alltuner/silicate/issues/66)) ([221eb54](https://github.com/alltuner/silicate/commit/221eb546ddb409dc49df8c2b62c4d52fd64c35ec))
+* use docs kit 0.5.5 ([#67](https://github.com/alltuner/silicate/issues/67)) ([1cc60fd](https://github.com/alltuner/silicate/commit/1cc60fd5a19dd67e2c7b48bffedd656bab61dd0c))
+* use docs kit 0.5.6 ([#68](https://github.com/alltuner/silicate/issues/68)) ([1832836](https://github.com/alltuner/silicate/commit/18328364febec311abd1f65681f24418bdbfdfc8))
+* use docs kit 0.5.7, with security headers ([#69](https://github.com/alltuner/silicate/issues/69)) ([77b131c](https://github.com/alltuner/silicate/commit/77b131cc095e4ee29ff790fb0497fa67daed05bd))
+* use docs kit 0.6.0, with the version line and a readable changelog ([#70](https://github.com/alltuner/silicate/issues/70)) ([5b45a56](https://github.com/alltuner/silicate/commit/5b45a56d235a4f787551f825f72f26271be6ec4e))
+
+
+### CI/CD Changes
+
+* cache Rust and uv builds ([#64](https://github.com/alltuner/silicate/issues/64)) ([8fcb4a5](https://github.com/alltuner/silicate/commit/8fcb4a52c78e88da75f1b2614407253db8e26395))
+* read the release app key from the release environment ([#60](https://github.com/alltuner/silicate/issues/60)) ([2da1080](https://github.com/alltuner/silicate/commit/2da10808400ff0dfc8502675db28f80e9a371477))
+* run release-please with the release app token ([#56](https://github.com/alltuner/silicate/issues/56)) ([379c47f](https://github.com/alltuner/silicate/commit/379c47f87738abcdffab252034d412d18e0946f9))
+
 ## [0.1.11](https://github.com/alltuner/silicate/compare/v0.1.10...v0.1.11) (2026-12-14)
 
 
