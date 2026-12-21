@@ -20,3 +20,5 @@ site/
 samples/
 
 .wrangler/
+/node_modules/
+/.cloudflare/
