@@ -69,7 +69,13 @@ jobs:
           for py in "${pythons[@]}"; do
             if [[ $py == *t ]]; then x86+=("cpython-${py%t}+freethreaded-macos-x86_64-none"); else x86+=("cpython-$py-macos-x86_64-none"); fi
           done
-          uv python install "${pythons[@]}" "${x86[@]}"
+          uv python install "${pythons[@]}"
+          # --no-bin keeps the python3.X links on the arm64 builds that maturin uses.
+          uv python install --no-bin "${x86[@]}"
+          bin=$(uv python dir --bin)
+          for py in "${pythons[@]}"; do
+            [[ "$("$bin/python$py" -c "import platform; print(platform.machine())")" == arm64 ]] || { echo "::error::$bin/python$py is not arm64"; exit 1; }
+          done
 
       # Both targets build with the arm64 interpreters. The minimum macOS matches the wheel tags
       # silicate has always shipped: macosx_11_0_arm64 and macosx_10_12_x86_64.
