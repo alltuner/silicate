@@ -8,7 +8,7 @@ sidebar:
 ## Requirements
 
 - Git, to fetch the Silicon submodule.
-- Python 3.9 or newer.
+- Python 3.11 or newer.
 - A Rust toolchain, version 1.85 or newer. [Install it with rustup](https://rustup.rs).
 - [uv](https://docs.astral.sh/uv/).
 

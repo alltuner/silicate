@@ -30,7 +30,7 @@ demo:
     caption: The same kind of render with `theme="GitHub"`.
 facts:
   - MIT license
-  - Python 3.9 or newer
+  - Python 3.11 or newer
   - Prebuilt wheels for common platforms
   - Themes and languages from Silicon
 features:
