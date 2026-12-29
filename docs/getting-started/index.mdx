@@ -12,10 +12,10 @@ sidebar:
   { label: "From source", command: "git clone --recurse-submodules https://github.com/alltuner/silicate.git && cd silicate && uv sync" },
 ]} />
 
-You need Python 3.9 or newer. To use silicate in one script without adding it to a project, run `uv run --with silicate python script.py`.
+You need Python 3.11 or newer. To use silicate in one script without adding it to a project, run `uv run --with silicate python script.py`.
 
 :::note[Prebuilt wheels]
-Wheels exist for macOS (arm64 and x86_64), Linux (x86_64 and aarch64) and Windows (x86_64). The macOS and Windows wheels cover Python 3.11 and later. The Linux wheels cover Python 3.9 and later. On any other combination, the installer builds silicate from source, which needs a Rust toolchain. See [Build from source](/docs/guides/build-from-source/).
+Wheels exist for macOS (arm64 and x86_64), Linux (x86_64 and aarch64) and Windows (x86_64). The wheels cover Python 3.11 and later. On any other combination, the installer builds silicate from source, which needs a Rust toolchain. See [Build from source](/docs/guides/build-from-source/).
 :::
 
 ## Render your first image
