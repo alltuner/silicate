@@ -61,10 +61,15 @@ jobs:
         with:
           enable-cache: false
 
+      # The arm64 interpreters build both targets; the x86_64 ones check the x86_64 wheels under Rosetta.
       - name: Install the Python interpreters
         run: |
           read -r -a pythons <<<"$PYTHONS"
-          uv python install "${pythons[@]}"
+          x86=()
+          for py in "${pythons[@]}"; do
+            if [[ $py == *t ]]; then x86+=("cpython-${py%t}+freethreaded-macos-x86_64-none"); else x86+=("cpython-$py-macos-x86_64-none"); fi
+          done
+          uv python install "${pythons[@]}" "${x86[@]}"
 
       # Both targets build with the arm64 interpreters. The minimum macOS matches the wheel tags
       # silicate has always shipped: macosx_11_0_arm64 and macosx_10_12_x86_64.
