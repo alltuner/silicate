@@ -27,6 +27,8 @@ jobs:
       release_created: ${{ steps.release.outputs.release_created }}
       version: ${{ steps.release.outputs.version }}
       tag_name: ${{ steps.release.outputs.tag_name }}
+      # The tag whose macOS wheels to publish: the new release, or the current version on a forced publish.
+      publish_tag: ${{ steps.publish-tag.outputs.tag }}
     steps:
       - name: Checkout
         uses: actions/checkout@v7
@@ -49,6 +51,17 @@ jobs:
           config-file: .release-please-config.json
           manifest-file: .release-please-manifest.json
 
+      - name: Pick the tag to publish
+        id: publish-tag
+        env:
+          CREATED: ${{ steps.release.outputs.release_created }}
+          TAG: ${{ steps.release.outputs.tag_name }}
+        run: |
+          if [[ "$CREATED" != true ]]; then
+            TAG="v$(sed -n 's/^version = "\(.*\)"$/\1/p' pyproject.toml | head -1)"
+          fi
+          echo "tag=$TAG" >> "$GITHUB_OUTPUT"
+
   build-wheels:
     needs: release-please
     if: needs.release-please.outputs.release_created == 'true' || github.event.inputs.force-publish == 'true'
@@ -56,11 +69,6 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          # macOS
-          - os: macos-latest
-            target: aarch64-apple-darwin
-          - os: macos-latest
-            target: x86_64-apple-darwin
           # Linux
           - os: ubuntu-latest
             target: x86_64-unknown-linux-gnu
@@ -115,11 +123,28 @@ jobs:
           name: sdist
           path: dist/
 
+  # build.yml builds and checks the macOS wheels on the Mac VMs. The shared workflow finds its push
+  # run on main for the tag's commit; publish-pypi takes the wheels from that run. The shared
+  # workflow's header has the recovery steps.
+  macos-build:
+    needs: release-please
+    if: needs.release-please.outputs.release_created == 'true' || github.event.inputs.force-publish == 'true'
+    permissions:
+      actions: read
+      contents: read
+    uses: alltuner/.github/.github/workflows/find-macos-build.yml@7c02a805a7c693a7c183fc5bc463010122efd125
+    with:
+      tag: ${{ needs.release-please.outputs.publish_tag }}
+      # A forced publish without a new release looks for the build run of a past release.
+      republish: ${{ needs.release-please.outputs.release_created != 'true' }}
+
   publish-pypi:
-    needs: [build-wheels, build-sdist]
+    needs: [build-wheels, build-sdist, macos-build]
     runs-on: ubuntu-latest
     permissions:
       id-token: write
+      # Reads the macOS wheels from the build run.
+      actions: read
     environment:
       name: pypi
       url: https://pypi.org/project/silicate/
@@ -129,6 +154,15 @@ jobs:
         with:
           path: dist/
           merge-multiple: true
+
+      # download-artifact reads run-id only when github-token is set.
+      - name: Download the macOS wheels
+        uses: actions/download-artifact@v8
+        with:
+          name: macos-wheels
+          path: dist/
+          run-id: ${{ needs.macos-build.outputs.run-id }}
+          github-token: ${{ github.token }}
 
       - name: Install uv
         uses: astral-sh/setup-uv@v10.4.2

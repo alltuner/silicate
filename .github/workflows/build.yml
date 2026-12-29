@@ -1,0 +1,128 @@
+# ABOUTME: Builds the macOS release wheels on the org's Mac VMs, with read-only access and no secrets.
+# ABOUTME: release.yml takes them only from this workflow's push run for the release commit; a manual run is a test.
+name: Build
+
+on:
+  push:
+    branches: [main]
+    # Only release commits change the manifest, so only they build.
+    paths: [.release-please-manifest.json]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# No concurrency group: a later push must not cancel the build a release waits for.
+
+jobs:
+  pick:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    outputs:
+      mac: ${{ steps.pick.outputs.mac }}
+    steps:
+      - id: pick
+        env:
+          HEARTBEAT: ${{ vars.MAC_BUILDER_HEARTBEAT }}
+        # macos-15 when the VMs are down: macos-latest often gets no runner for 15 minutes.
+        run: |
+          mac=macos-15
+          if [[ "$HEARTBEAT" =~ ^[0-9]{10}$ ]] && (( $(date +%s) - HEARTBEAT < 180 )); then
+            mac=alltuner-mac-vm
+          fi
+          echo "mac=$mac" >> "$GITHUB_OUTPUT"
+
+  # No cache of any kind: release files come from a clean build.
+  macos:
+    needs: pick
+    runs-on: ${{ needs.pick.outputs.mac }}
+    timeout-minutes: 45
+    permissions:
+      contents: read
+    env:
+      # The CPython versions that get a wheel for each macOS target.
+      PYTHONS: "3.11 3.12 3.13 3.14 3.15 3.15t"
+    steps:
+      # Names the VM image that built the wheels; GitHub's Macs have no such file.
+      - name: Show the VM image
+        run: cat /usr/local/alltuner/image 2>/dev/null || echo "GitHub-hosted runner, no VM image"
+
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+          submodules: recursive
+
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: aarch64-apple-darwin, x86_64-apple-darwin
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v10.4.2
+        with:
+          enable-cache: false
+
+      - name: Install the Python interpreters
+        run: |
+          read -r -a pythons <<<"$PYTHONS"
+          uv python install "${pythons[@]}"
+
+      # Both targets build with the arm64 interpreters. The minimum macOS matches the wheel tags
+      # silicate has always shipped: macosx_11_0_arm64 and macosx_10_12_x86_64.
+      - name: Build aarch64-apple-darwin
+        env:
+          MACOSX_DEPLOYMENT_TARGET: "11.0"
+        run: |
+          bin=$(uv python dir --bin)
+          read -r -a pythons <<<"$PYTHONS"
+          uvx maturin build --release --target aarch64-apple-darwin --out dist -i "${pythons[@]/#/$bin/python}"
+
+      - name: Build x86_64-apple-darwin
+        env:
+          MACOSX_DEPLOYMENT_TARGET: "10.12"
+        run: |
+          bin=$(uv python dir --bin)
+          read -r -a pythons <<<"$PYTHONS"
+          uvx maturin build --release --target x86_64-apple-darwin --out dist -i "${pythons[@]/#/$bin/python}"
+
+      # Each target holds exactly one wheel per Python, and each wheel installs, imports and renders
+      # on its own architecture (x86_64 under Rosetta).
+      - name: Check wheels
+        run: |
+          version=$(sed -n 's/^version = "\(.*\)"$/\1/p' pyproject.toml | head -1)
+          check() {
+            local target=$1 arch=$2 uvarch=$3 platform=$4 expected actual py tag wheel
+            expected=$(for py in $PYTHONS; do tag="cp${py//./}"; tag=${tag%t}; abi="$tag"; [[ $py == *t ]] && abi="${tag}t"; echo "silicate-$version-$tag-$abi-$platform.whl"; done | sort)
+            actual=$(cd dist && printf '%s\n' *"-$platform.whl" | sort)
+            [[ "$actual" == "$expected" ]] || { printf 'expected:\n%s\nactual:\n%s\n' "$expected" "$actual"; echo "::error::dist has the wrong $target wheels"; exit 1; }
+            for py in $PYTHONS; do
+              tag="cp${py//./}"; tag=${tag%t}; abi="$tag"; [[ $py == *t ]] && abi="${tag}t"
+              wheel="dist/silicate-$version-$tag-$abi-$platform.whl"
+              local spec="cpython-${py%t}+gil"; [[ $py == *t ]] && spec="cpython-${py%t}+freethreaded"
+              rm -rf venv-check
+              uv venv -q --no-project --managed-python --python "$spec-macos-$uvarch-none" venv-check
+              uv pip install -q --python venv-check/bin/python "$wheel"
+              out=$(arch "-$arch" venv-check/bin/python -c '
+          import importlib.metadata, platform, silicate
+          png = silicate.generate("print(42)", language="python")
+          assert png[:4] == b"\x89PNG", "not a PNG"
+          print(importlib.metadata.version("silicate"), platform.machine())
+          ')
+              [[ "$out" == "$version $arch" ]] || { echo "::error::$wheel printed '$out', expected '$version $arch'"; exit 1; }
+              echo "$(basename "$wheel"): imports on $arch, version $version"
+            done
+            rm -rf venv-check
+          }
+          check aarch64-apple-darwin arm64 aarch64 macosx_11_0_arm64
+          check x86_64-apple-darwin x86_64 x86_64 macosx_10_12_x86_64
+          read -r -a pythons <<<"$PYTHONS"
+          files=(dist/*)
+          count=${#files[@]}
+          (( count == 2 * ${#pythons[@]} )) || { printf '%s\n' "${files[@]}"; echo "::error::dist holds $count files, expected $(( 2 * ${#pythons[@]} ))"; exit 1; }
+
+      # 90 days, so a release job re-run weeks later can still take the wheels from this run.
+      - uses: actions/upload-artifact@v7
+        with:
+          name: macos-wheels
+          path: dist/*.whl
+          if-no-files-found: error
+          retention-days: 90
