@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.2.1](https://github.com/alltuner/silicate/compare/v0.2.0...v0.2.1) (2027-01-02)
+
+
+### Miscellaneous Chores
+
+* name All Tuner Labs, S.L. as the copyright holder ([#78](https://github.com/alltuner/silicate/issues/78)) ([4e6fc44](https://github.com/alltuner/silicate/commit/4e6fc44dfb8e7d6ab8cefead4bf83d444aebeafc))
+
 ## [0.2.0](https://github.com/alltuner/silicate/compare/v0.1.11...v0.2.0) (2026-12-29)
 
 
